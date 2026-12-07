@@ -44,9 +44,9 @@ $add = [
     '神奈川県'=>'横浜市',
     '千葉県'=>'千葉市',
     '埼玉県'=>'さいたま市',
-    '茨城県'=>'宇都宮市',
+    '栃木県'=>'宇都宮市',
     '群馬県'=>'前橋市',
-    '栃木県'=>'水戸市'
+    '茨城県'=>'水戸市'
     ];
 foreach ($add as $prefecture => $city){
     echo "\n".$city;
@@ -112,10 +112,10 @@ function calcTaxInPrice($price)
 {
     return $price * 1.1;
 }
-$praice = 1000;
-$calcTaxInPrice = calcTaxInPrice($praice);
+$price = 1000;
+$calcTaxInPrice = calcTaxInPrice($price);
 
-echo $praice."の商品の税込み価格は".$calcTaxInPrice."円です。\n";
+echo $price."の商品の税込み価格は".$calcTaxInPrice."円です。\n"
 
 // Q12 関数とif文
 function distinguishNum($num)
