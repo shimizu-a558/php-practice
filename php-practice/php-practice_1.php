@@ -21,25 +21,17 @@ echo '現在の時刻は、'.$time.'です。';
 // Q4 条件分岐-1 if文
 $device = 'windows';
 
-if($device === 'windows')
+if($device === 'windows' || $device === 'mac')
 {
-    echo '使用OSは、Windowsです。';
-}
-
-else{
-    if($device === 'mac'){
-        echo '使用OSは、Macです。';
-     }
-    
-    else{
+    echo '使用OSは、'.$device.'です。';
+}else{
         echo 'どちらでもありません。';
-    }
 }
 
 
 // Q5 条件分岐-2 三項演算子
 $age = 18;
-$howage = ($age <= 18) ? '未成年です。':'成人です';
+$howage = ($age < 18) ? '未成年です。':'成人です';
 echo $howage;
 
 // Q6 配列
@@ -70,14 +62,15 @@ $add = [
     '群馬県'=>'前橋市',
     '茨城県'=>'水戸市'
     ];
-    
-$input = '埼玉県';
-if ($add[$input]){
-    echo $input.'の県庁所在地は'.$add[$input].'です。';
-}else{
-    echo '埼玉ではありません';
-}
 
+
+
+foreach ($add as $pref => $city){
+   if ($pref === '埼玉県'){
+    echo $pref.'の県庁所在地は、'.$city.'です。';
+    
+}
+}
 // Q9 連想配列-3
 $add = 
 [
@@ -96,8 +89,8 @@ $add =
  ]
 ];
 
-foreach ($add as $region => $coice) {
-foreach ($coice as $pref => $city) {
+foreach ($add as $region => $choice) {
+foreach ($choice as $pref => $city) {
 if ($region == '関東地方') {
 echo $pref . 'の県庁所在地は、' . $city . "です。\n";
  } else {
@@ -129,10 +122,9 @@ function distinguishNum($num)
 {
     if ($num % 2 == 0) {
      return "偶数です。";
-    }
-        else{ 
+    }else{ 
         return '奇数です。';
-        }
+    }
 }
 
 $num = 7;
@@ -144,20 +136,14 @@ function evaluateGrade($result){
 switch ($result) {
     case 'A':
     case 'B':
-        echo'合格です。';
-        break;
+        return'合格です。';
     case 'C':
-        echo'合格ですが追加課題があります。';
-        break;
+        return'合格ですが追加課題があります。';
     case 'D':
-        echo'不合格です。';
-        break;
+        return'不合格です。';
     default:
-        echo '判定不明です。講師に問い合わせてください。';
-        break;
+        return'判定不明です。講師に問い合わせてください。';
 }
 }
 
-evaluateGrade('D');
-
-?>
+echo evaluateGrade('aaa');
